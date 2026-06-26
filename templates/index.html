@@ -34,6 +34,9 @@
             //    ヒント：document.getElementById("summary") で要素を取得する
             //    ヒント：data.total_count と data.done_count を使う
             //
+            const summary = document.getElementById("summary");
+            summary.textContent = `全${data.total_count}件中 ${data.done_count}件完了`;
+
             // 2. id="task-list" の要素に、タスクの数だけ <li> を追加する
             //    ヒント：data.tasks.forEach(task => { ... }) でループする
             //    ヒント：document.createElement("li") で要素を作る
@@ -42,6 +45,15 @@
             //            CSSで打ち消し線がつく
             //
             // ↑↑↑ ここまで実装する ↑↑↑
+            const taskList = document.getElementById("task-list");
+            data.tasks.forEach(task => {
+                const li = document.createElement("li");
+                if (task.done) {
+                    li.className = "done";
+                }
+                li.textContent = task.done ? "✅" : "⬜" + task.title;
+                taskList.appendChild(li);
+            })
         }
 
         // 仮データで表示を確認する
